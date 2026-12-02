@@ -1,107 +1,54 @@
-<!doctype html>
-<html lang="uk">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#b6ff00">
-    <meta name="description" content="Привіт Славік від Тараса.">
-    <title>Привіт Славік від Тараса</title>
-    <style>
-      :root { color-scheme: light; background: #b6ff00; color: #000; }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        min-height: 100svh;
-        padding: clamp(24px, 5vw, 80px);
-        display: flex;
-        flex-direction: column;
-        font-family: Arial, Helvetica, sans-serif;
-      }
-      main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 40px; padding-block: 48px; }
-      .greeting-ascii { margin: 0; max-width: 100%; font-family: "Courier New", monospace; font-size: clamp(3px, 1vw, 8px); font-weight: 700; line-height: 1.15; letter-spacing: 0; white-space: pre; }
-      h1 {
-        margin: 0;
-        text-align: center;
-        font-size: clamp(48px, 10.8vw, 168px);
-        font-weight: 900;
-        line-height: .95;
-        letter-spacing: -.065em;
-      }
-      h1 span { display: block; }
-      footer { padding-top: 20px; border-top: 1px solid #000; }
-      figure { margin: 0; font-size: 13px; line-height: 1.5; text-align: center; }
-      blockquote { margin: 0 0 5px; font-size: 48px; }
-      figcaption { font-size: 32px; font-weight: 700; text-transform: uppercase; }
-      a { color: inherit; text-underline-offset: 3px; }
-      a:hover { text-decoration-thickness: 2px; }
-      a:focus-visible { outline: 2px solid #000; outline-offset: 5px; }
-      ::selection { background: #000; color: #b6ff00; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1><span>Привіт Славік</span><span>від Тараса.</span></h1>
-      <pre class="greeting-ascii" role="img" aria-label="ASCII-портрет двох друзів, які стоять поруч.">                                 :=+*#####+:
-                              .-*#%%%%%%%%%%%*=.                   .::--.
-                             -**#***#####**%%%*+:               -+#%%%@@@%#-
-                            -###**++===+++=*#***#=            -*#%%%%@@@%@%%+
-                           .##%#*++=+=---==++*#%##.          .+%######%%%#%##+:
-                           =%%%*===+=======++*#%#*            *%##*++**+**####%#.
-                          .*%##+==---+++==+==+*%%+            +#*+++=---=++++#%%+
-                          .##*++=---=+=+---==*#%#-            =#*++++==+=+==+*%%#
-                          =%##*+=--====+=--=+###-.            -#+======+=-.:=+*+=
-                          .####+==-===++=-==++*-              :+*===++=+=---=*+-.
-                           -##%++====-=====+##=                -*+=====+====+*+:
-                         .=+###=--======+=+###*.                :++=========+#=
-                         +#####=-:--::-=-=*###*##*++-:           :+++===++++*#*.
-                    .===*#####*-::::::---***###########=---:::.. .+***++**+++%%%*=+++++===:
-                 :=*===+###****-:::::::-+*******#####**#*****####%%#+=---=-=#%%%%###%###****+:
-               .+#*+*+=+*##*****+-:::::=**#**#######****#*******%%%%*==---=%%%%%@@%%%%#+=-=====:
-             .=#*##**###**********+--:--**#******##*************#%%%%#***%%%%%%%%@%%%%+=**+====+=
-           .+##***********++++++++**=.:+###*****#*************##%%%%%%#%##%%%%%@@%%%%%*+%*-+*====-
-          :**********************+***+:+*********************#@%@%%%%%%##%%%@@%@@@@%%%%#+=##-+=-=:
-         :**************#********++*****#*****#***#*******#%@%@@@%%%%%#%%%%%%%@@@@@@%%%%#%+=*==*##-
-         +******************************#******#*###******%%@@%@@%%%%%%%%%%%@@%@@@@@@%%%%%%%%*%%%%%*.
-        -*******************************##******####****#%%%%%%@%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#.
-        +*******************************##****####*****##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##%%%%%%%%#%%#.
-       :*********************+++*********##**####******#%%%@%%%%%%%%%%%%%%%%%%%%%%#%%%%%##%%%%%%%%%%%%#.
-       :*********************************##**##**##***#%@@%%%%%%%%%%%%%%%%%%%%%%%%##%%%#%%%%%%#%%%%%%%%*
-      .+***********************++********######*##****#%@@@@@%%%%%%%%#%%%%%%%%%%%%%%%%%%%%%%%%%##%%%#%%%=
-      -******************+++**++*********#####*******##%%%@%%@%%%%%%%#%%%#%%%%%%%%%%%%#%%%%%%%%#*#**##%%%-
-      +******************+++**+******++**####*******####%%%%%%%%#%%%##%%%%%%#%%%%%%%%##%%%%%%%%%%######%%%-
-      +********************+****+*****+**###********#*%%@@%%%%%%###%###%%%%%%%%%%%%%%%#%#@%%%%%%%##%####%%%.
-      +*******************+++*+*++*++++**###*********#%%%%%%%%%#######%%%%%##%%%%%%%%%#%%%%#%%%%@%%%%%%**%%*
-      ***************+******+*+*++++++***####********#%%%%%%@%%%##%###%#%###%%%%%%%%%####%%%#%%%%%@%%%%%%#%%=
-     .******+*********+****+++++++********###****#**##%%%%%%%%%######%%%%###%%%%%%%%%##%*#%%%%%@@@@@%%%%%%%%%-
-     :********************#*++***+****+****##***#***##%%%%%%%%####%##%%%%%#*%#*%%%%%%%####%%%%%@@@%%%%%%%%%%%%-
-     -*******************+**++++++******+**#####****#%%%%%%%%%####%##%%%%%#+#*=%%@%%%%%%##%%%%%@@%%%%%%%%%%%%%#
-     +*******************+**+*+++***+******#####***##%%%#%%%%%####%##%#%%##****#%%%%%%%%%@@%%%@%%%%%%%%%%%%%%@+
-     *********************++=+++*******+***####***##%@%#%%%%%%##%##%#%#%#%##*%+##%%%@@%%@%%%%%%%%%#%%%%%%%%%%#.
-    .*************#*******+++++********+***###***###@@%#%%%%###*%#####%%#%##*##=##%%%@%%%%%%%###%%%%%%%%%%%%+
-    :***********************++****+++*+***###***###%@%%%%%#%##########%%#%###*#+*###%%%%%%%###*#%%%%%%%%%%*:
-    =*******************+*****+*****++****####*####%@%%%%%#%%######*#%%%#%###**#**#*##%%%%##%%%%%%%%%@%#=.
-    *******************+***++*++*******####*##*####%%%%%%%#%%%#####*#%%%######*#*#*#*#%%%%%%%%%%%%%#+-:
-    +*************#**********#################*###%@%%%%%%#%%%%##%**#%%%%######*#+**%#%%%%%#%%%%*-:
-    =************########################*####*###%@%%%%%%%#%%#*#%**##%#%##**##**+#%%%%%%%%%*#-
-    -************#########################*#*##*+*%@%%%%%%%%%#%#%%%##%%%#%%++##*+*%%%@%%%@@%%.
-    :******++*****#############*+=+++++++++=+++**%@@%%%%%%%%%%%%%%%%%%%%%%##%%%%#%@@@%%@@@%%%.
-     **********##*##***+***********#****#*********#%%%%%%%%%%#%%%%%%%%%@@@%%%%#%%%@%%%%%%%%%%:
-     :***########*++=++*****+++******++*******+**+=%%%@%%@@%%%%##%%%%%%%%@@@@@%%%%%%%%%%%%@@%.
-      =**#########**+++++++++++*******##*****+**++-#%%%%%%%%%%%#%%%%%%%%%%%%%%%%%%%%%%%%%%%%=
-        .=###**++*****+++**+*+*+++****##*****+++++-#%%%%%%%%%%%%%%#%%%%%###%%#####%%%%%%%%%%.
-          **+=====++++++++++++++++++*+****++++++++-+#%%*##%%%%%%%%###%###########%%%%#%#%%%%.
-          .*+==-=-=+++++======++++++*++**+++++++++:=++**+***++*###**#####**####*++++++++++++:
-           +++==++==+========+++++++*+++*+++++++++:---***++*++++*#*****+*******+++++===++++++
-           -++==+++=+======++++++*++******++++++++...:******++++**###*****###***++++++=++++**:
-            -====++==+=====++++++++**#****++++++++  .-*++*********####+*#*####**+++=====++++*:
-             :====+++++++++++++++++******+++++++++   =***+********####*########**++======+++*-</pre>
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Taras Stanko — Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <div class="portfolio">
+    <header class="header">
+      <div class="contact" data-state="default">
+        <button class="contact-toggle" type="button" aria-controls="contact-panel" aria-expanded="false">
+          <img src="assets/concept-one/logo.svg" alt="Taras Stanko" width="140" height="64">
+        </button>
+        <div id="contact-panel" class="contact-panel" inert>
+          <a class="contact-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stankotaras11%40gmail.com" target="_blank" rel="noopener" aria-label="Email Taras Stanko in Gmail (opens in a new tab)">
+            <img class="portrait portrait-rest" src="assets/concept-one/portrait.png" alt="" width="48" height="32">
+            <img class="portrait portrait-pressed" src="assets/concept-one/portrait-clicked.png" alt="" width="55" height="36">
+            <img class="pointer" src="assets/concept-one/pointer.svg" alt="">
+            <span class="email-window" aria-hidden="true"><span>email me on stankotaras11@gmail.com</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="header-labels"><span>lorem ipsum</span><span>lorem ipsum</span><span>lorem ipsum</span></div>
+    </header>
+    <main class="projects" aria-label="Projects">
+      <div class="categories" role="group" aria-label="Project categories">
+        <button type="button" aria-pressed="true" data-category="0">category 1</button>
+        <img src="assets/concept-one/divider-1.svg" alt="">
+        <button type="button" aria-pressed="false" data-category="1">category 2</button>
+        <img src="assets/concept-one/divider-2.svg" alt="">
+        <button type="button" aria-pressed="false" data-category="2">category 3</button>
+      </div>
+      <div class="gallery" tabindex="0" role="region" aria-label="Scrollable project gallery"></div>
+      <template id="project-cards">
+        <img class="card" src="assets/concept-one/project-1.png" alt="Project 1" width="350" height="350" draggable="false">
+        <img class="card" src="assets/concept-one/project-2.png" alt="Project 2" width="350" height="350" draggable="false">
+        <img class="card" src="assets/concept-one/project-3.png" alt="Project 3" width="350" height="350" draggable="false">
+        <img class="card" src="assets/concept-one/project-4.png" alt="Project 4" width="350" height="350" draggable="false">
+      </template>
     </main>
-    <footer>
-      <figure>
-        <blockquote>«Треба не вважати себе кимсь, а ним бути».</blockquote>
-        <figcaption>— <a href="https://www.radiosvoboda.org/a/1113488.html">Лесь Подерв’янський</a></figcaption>
-      </figure>
+    <footer class="footer">
+      <p>lorem ipsum</p>
+      <ul><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li></ul>
+      <p>lorem ipsum</p>
+      <ul><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li></ul>
+      <ul><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li></ul>
     </footer>
-  </body>
+  </div>
+</body>
 </html>
