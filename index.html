@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="portfolio.css">
   <script src="assets/concept-one/ascii-motion-data.js" defer></script>
   <script src="portfolio.js" defer></script>
+  <script src="progressive-blur.js" defer></script>
 </head>
 <body>
   <div class="portfolio">
@@ -15,42 +16,97 @@
     <header class="header">
       <div class="contact" data-state="default">
         <button class="contact-toggle" type="button" aria-controls="contact-panel" aria-expanded="false">
-          <img src="assets/concept-one/logo.svg" alt="Taras Stanko" width="140" height="64">
+          <img src="assets/concept-one/mark.svg" alt="Taras Stanko">
+          <img class="first-name" src="assets/concept-one/Taras.svg" alt="">
+          <img class="last-name" src="assets/concept-one/Stanko.svg" alt="">
         </button>
         <div id="contact-panel" class="contact-panel" inert>
           <a class="contact-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stankotaras11%40gmail.com" target="_blank" rel="noopener" aria-label="Email Taras Stanko in Gmail (opens in a new tab)">
             <img class="portrait portrait-rest" src="assets/concept-one/portrait.png" alt="" width="48" height="32">
             <img class="portrait portrait-pressed" src="assets/concept-one/portrait-clicked.png" alt="" width="55" height="36">
-            <img class="pointer" src="assets/concept-one/pointer.svg" alt="">
+            <img class="arrow arrow-rest" src="assets/concept-one/arrow-white@3x.png" width="32" height="16" alt="">
+            <img class="arrow arrow-active" src="assets/concept-one/arrow-green.svg" alt="">
             <span class="email-window" aria-hidden="true"><span>email me on stankotaras11@gmail.com</span></span>
           </a>
         </div>
       </div>
-      <div class="header-labels"><span>lorem ipsum</span><span>lorem ipsum</span><span>lorem ipsum</span></div>
+      <div class="role">ux/ui designer.<br>webdesign &amp; digital products.</div>
+      <div class="location"><img src="assets/concept-one/Frame2087325276.svg" alt="">
+        <span>based in Lviv, Ukraine.</span>
+      </div>
+      <a class="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stankotaras11%40gmail.com" target="_blank" rel="noopener" aria-label="email me"><span>email me</span></a>
     </header>
     <main class="projects" aria-label="Projects">
       <div class="categories" role="group" aria-label="Project categories">
-        <button type="button" aria-pressed="true" data-category="0">category 1</button>
-        <img src="assets/concept-one/divider-1.svg" alt="">
-        <button type="button" aria-pressed="false" data-category="1">category 2</button>
-        <img src="assets/concept-one/divider-2.svg" alt="">
-        <button type="button" aria-pressed="false" data-category="2">category 3</button>
+        <button type="button" aria-pressed="true" data-category="0">websites</button>
+        <button type="button" aria-pressed="false" data-category="1">web apps</button>
+        <button type="button" aria-pressed="false" data-category="2">mobile apps</button>
+        <div class="scroll-track">
+          <button class="scroll" type="button" aria-label="Drag horizontally to browse projects or press Enter for the next project" aria-controls="gallery">scroll<img src="assets/concept-one/scroll-arrow@3x.png" width="44" height="16" alt="" draggable="false"></button>
+        </div>
       </div>
-      <div class="gallery" tabindex="0" role="region" aria-label="Scrollable project gallery"></div>
+      <div id="gallery" class="gallery" tabindex="0" role="region" aria-label="Scrollable project gallery"></div>
       <template id="project-cards">
-        <img class="card" src="assets/concept-one/project-1.png" alt="Project 1" width="350" height="350" draggable="false">
-        <img class="card" src="assets/concept-one/project-2.png" alt="Project 2" width="350" height="350" draggable="false">
-        <img class="card" src="assets/concept-one/project-3.png" alt="Project 3" width="350" height="350" draggable="false">
-        <img class="card" src="assets/concept-one/project-4.png" alt="Project 4" width="350" height="350" draggable="false">
+        <figure class="card">
+          <img src="assets/concept-one/project-1.png" alt="" width="550" height="350" draggable="false">
+          <figcaption>astral guardians <span>web3</span></figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/concept-one/project-2.png" alt="" width="550" height="350" draggable="false">
+          <figcaption>spornia <span>e-commerce</span></figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/concept-one/project-3.png" alt="" width="550" height="350" draggable="false">
+          <figcaption>hidden gemz <span>e-commerce</span></figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/concept-one/project-4.png" alt="" width="550" height="350" draggable="false">
+          <figcaption>foodie fit <span>e-commerce</span></figcaption>
+        </figure>
       </template>
     </main>
     <footer class="footer">
-      <p>lorem ipsum</p>
-      <ul><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li></ul>
-      <p>lorem ipsum</p>
-      <ul><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li></ul>
-      <ul><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li><li>lorem ipsum</li></ul>
+      <section>
+        <h2>the process.</h2>
+        <p>finding a project's own visual language.</p>
+        <p>refining the details that make a difference.</p>
+        <p>making every element feel part of a whole.</p>
+      </section>
+      <section>
+        <h2>what inspires.</h2>
+        <p>finding clarity in complex digital products.</p>
+        <p>expressive websites rooted in brand identity.</p>
+        <p>discovering the businesses behind them.</p>
+      </section>
+      <div class="resources">
+        <p>explore the work above in <a href="https://www.figma.com/file/POumRq9VMezwZIcrrQF16x?node-id=467-6493&amp;p=f&amp;t=2scW7AdYzL16JNOX-0&amp;type=design&amp;mode=design&amp;fuid=1595480655927800745&amp;editor_type=design" target="_blank" rel="noopener">figma</a>.</p>
+        <p>view my <a href="assets/Taras.Stanko_UIUX.Resume.pdf" type="application/pdf" target="_blank" rel="noopener">resume</a>. find me on <a href="https://www.linkedin.com/in/tarasstanko/" target="_blank" rel="noopener">linkedin</a>.</p>
+      </div>
     </footer>
   </div>
+  <dialog class="mail-dialog" aria-labelledby="mail-title">
+    <header>
+      <h2 id="mail-title">another way to reach me.</h2>
+      <button type="button" class="mail-close" aria-label="Close" autofocus>
+        <img src="assets/concept-one/mail-close.svg" alt="">
+      </button>
+    </header>
+    <div class="mail-row mail-address">
+      <span>stankotaras11@gmail.com</span>
+      <button type="button" aria-label="Copy email address">
+        <img src="assets/concept-one/mail-copy.svg" alt="">
+        <img src="assets/concept-one/mail-check.svg" alt="">
+      </button>
+    </div>
+    <a class="mail-row" data-mail="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stankotaras11%40gmail.com" target="_blank" rel="noopener">
+      <span>open in gmail</span>
+      <span aria-hidden="true"><img src="assets/concept-one/mail-open.svg" alt=""><img src="assets/concept-one/mail-open-active.svg" alt=""></span>
+    </a>
+    <a class="mail-row" data-mail="outlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=stankotaras11%40gmail.com" target="_blank" rel="noopener">
+      <span>open in outlook</span>
+      <span aria-hidden="true"><img src="assets/concept-one/mail-open.svg" alt=""><img src="assets/concept-one/mail-open-active.svg" alt=""></span>
+    </a>
+    <output class="mail-status" aria-live="polite"></output>
+  </dialog>
 </body>
 </html>

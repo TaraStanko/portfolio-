@@ -1,0 +1,29 @@
+﻿:root {
+  --neutral-100: #fff;
+  --neutral-200: #e6e6e6;
+  --neutral-300: #bfbfbf;
+  --neutral-400: #999;
+  --neutral-500: #737373;
+  --neutral-600: #4d4d4d;
+  --neutral-700: #2e2e2e;
+  --neutral-800: #141414;
+  --neutral-900: #000;
+  --red-400: #eb6959;
+  --red-500: #db251a;
+  --red-600: #ad1b12;
+  --link: var(--red-400);
+  --green-500: #1eb865;
+  --green-600: #15914e;
+  --mono: "IBM Plex Mono", monospace;
+  --h3: 300 15px/1.4 var(--mono);
+  --body-2: 400 14px/1.4 var(--mono);
+  --body-3: 400 14px/1.3 var(--mono);
+  --body-4: 400 14px/1.3 var(--mono);
+  --additional-1: 400 16px/1.2 var(--mono);
+  --additional-2: 300 16px/1.2 var(--mono);
+  --additional-3: 500 14px/1.1 var(--mono);
+  --additional-4: 300 14px/1.1 var(--mono);
+  --additional-7: 300 12px/1.2 var(--mono);
+  --tracking-1: -.01em;
+  --tracking-2: -.02em;
+}
