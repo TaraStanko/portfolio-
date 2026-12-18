@@ -2,6 +2,115 @@ const gallery = document.querySelector(".gallery");
 const template = document.querySelector("#project-cards");
 const categories = [...document.querySelectorAll("[data-category]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const mailDialog = document.querySelector(".mail-dialog");
+const addressRow = mailDialog.querySelector(".mail-address");
+const addressText = addressRow.querySelector("span");
+const recipient = addressText.textContent.trim();
+const mailStatus = mailDialog.querySelector("output");
+let copyReset;
+
+function resetCopy() {
+  clearTimeout(copyReset);
+  addressRow.classList.remove("copied", "copy-reset");
+  mailStatus.textContent = "";
+}
+
+mailDialog.querySelector(".mail-close").addEventListener("click", () => mailDialog.close());
+mailDialog.addEventListener("close", resetCopy);
+mailDialog.addEventListener("click", event => {
+  if (event.target !== mailDialog) return;
+  const rect = mailDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) mailDialog.close();
+});
+
+addressRow.addEventListener("pointerleave", () => addressRow.classList.remove("copy-reset"));
+addressRow.querySelector("button").addEventListener("click", async () => {
+  resetCopy();
+  try {
+    await navigator.clipboard.writeText(recipient);
+  } catch {
+    // Local previews and restricted browsers may lack the Clipboard API.
+    const range = document.createRange();
+    range.selectNodeContents(addressText);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    if (!document.execCommand("copy")) {
+      mailStatus.textContent = "Copy the selected address manually.";
+      return;
+    }
+    selection.removeAllRanges();
+  }
+  if (!mailDialog.open) return;
+  addressRow.classList.add("copied");
+  mailStatus.textContent = "Email copied";
+  copyReset = setTimeout(() => {
+    resetCopy();
+    // Restore the idle appearance even if the pointer hasn't moved since the click.
+    if (addressRow.matches(":hover")) addressRow.classList.add("copy-reset");
+  }, 1800);
+});
+
+for (const link of mailDialog.querySelectorAll("[data-mail]")) {
+  const gmail = link.dataset.mail === "gmail";
+  const web = link.href;
+  if (/Android/i.test(navigator.userAgent)) {
+    const app = gmail ? "com.google.android.gm" : "com.microsoft.office.outlook";
+    link.href = `intent:${recipient}#Intent;scheme=mailto;action=android.intent.action.SENDTO;package=${app};S.browser_fallback_url=${encodeURIComponent(web)};end`;
+    link.target = "_self";
+  } else if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    link.href = (gmail ? "googlegmail:///co?to=" : "ms-outlook://compose?to=") + encodeURIComponent(recipient);
+    link.target = "_self";
+    link.addEventListener("click", () => {
+      resetCopy();
+      mailStatus.replaceChildren();
+      const fallback = document.createElement("a");
+      fallback.href = web;
+      fallback.target = "_blank";
+      fallback.rel = "noopener";
+      fallback.textContent = "Open in browser instead";
+      mailStatus.append(fallback);
+    });
+  }
+}
+
+document.querySelector(".email").addEventListener("click", () => mailDialog.showModal());
+
+function startLocationGlow(label) {
+  let frame;
+  let last = -Infinity;
+  const phase = Math.random() * Math.PI * 2;
+
+  function drift(now) {
+    frame = requestAnimationFrame(drift);
+    if (now - last < 40) return;
+    last = now;
+    const t = now / 1000;
+    // Overlapping waves vary speed and direction without abrupt random jumps.
+    const x = 50 + 47 * Math.sin(t * .39 + phase)
+      + 14 * Math.sin(t * .93) + 5 * Math.cos(t * 1.57 + phase);
+    const y = 50 + 110 * Math.sin(t * .71) + 72 * Math.cos(t * 1.13 + phase);
+    label.style.setProperty("--glow-x", x.toFixed(2) + "%");
+    label.style.setProperty("--glow-y", y.toFixed(2) + "%");
+    label.style.setProperty("--glow-radius", (6.6 + Math.sin(t * .83)).toFixed(2) + "em");
+  }
+
+  function update() {
+    cancelAnimationFrame(frame);
+    if (reducedMotion.matches) {
+      for (const key of ["x", "y", "radius"]) label.style.removeProperty("--glow-" + key);
+    } else if (!document.hidden) {
+      frame = requestAnimationFrame(drift);
+    }
+  }
+  reducedMotion.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
+  update();
+}
+
+startLocationGlow(document.querySelector(".location span"));
 
 function startAsciiBackground(frames) {
   const canvas = document.querySelector(".portfolio-ascii");
@@ -159,14 +268,20 @@ function loopLength() {
 function wrapPosition(position) {
   const start = groupPosition(groups[0]);
   const length = loopLength();
+  // scrollLeft can be rounded even when card widths are fractional.
+  if (Math.abs(position - start) < 1) return position;
+  if (Math.abs(position - start - length) < 1) return start;
   if (length <= 0 || (position >= start && position < start + length)) return position;
   return start + (((position - start) % length + length) % length);
 }
+
+let categoryTarget = null;
 
 function goToCategory(index) {
   cancelAnimationFrame(scrollFrame);
   scrollFrame = 0;
   scrollTarget = gallery.scrollLeft;
+  categoryTarget = index;
   selectCategory(index);
   gallery.scrollTo({
     left: groupPosition(groups[index]),
@@ -178,6 +293,63 @@ categories.forEach((button, index) => {
   button.addEventListener("click", () => goToCategory(index));
 });
 
+const handle = document.querySelector(".scroll");
+const track = handle.parentElement;
+let drag = null;
+let progress = 0;
+
+function travel() {
+  return Math.max(0, track.getBoundingClientRect().width - handle.offsetWidth);
+}
+
+function positionHandle(value) {
+  progress = Math.min(1, Math.max(0, value));
+  handle.style.setProperty("--offset", -progress * travel() + "px");
+}
+
+new ResizeObserver(() => positionHandle(progress)).observe(track);
+
+handle.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0 || !travel()) return;
+  categoryTarget = null;
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = 0;
+  gallery.scrollLeft = gallery.scrollLeft; // Stop a pending smooth category jump.
+  drag = { id: event.pointerId, x: event.clientX, progress, origin: gallery.scrollLeft };
+  handle.setPointerCapture(event.pointerId);
+});
+
+handle.addEventListener("pointermove", event => {
+  if (drag?.id !== event.pointerId) return;
+  const distance = drag.x - event.clientX;
+  if (progress === drag.progress && Math.abs(distance) < 3) return;
+  positionHandle(drag.progress + distance / Math.max(1, travel()));
+  gallery.scrollLeft = wrapPosition(drag.origin + (progress - drag.progress) * loopLength());
+});
+
+handle.addEventListener("lostpointercapture", event => {
+  if (drag?.id === event.pointerId) {
+    drag = null;
+    scrollTarget = gallery.scrollLeft;
+  }
+});
+
+handle.addEventListener("click", event => {
+  // Keep keyboard activation available without treating a pointer click as a drag.
+  if (event.detail !== 0 || event.pointerType) return;
+  const [first, second] = groups[0].children;
+  gallery.scrollBy({
+    left: second.getBoundingClientRect().left - first.getBoundingClientRect().left,
+    behavior: reducedMotion.matches ? "instant" : "smooth"
+  });
+});
+
+function syncCategory() {
+  const start = galleryStart();
+  const index = groups.findLastIndex(group => group.getBoundingClientRect().left <= start + 2);
+  selectCategory(Math.max(0, index));
+}
+
 gallery.addEventListener("scroll", () => {
   const current = gallery.scrollLeft;
   const wrapped = wrapPosition(current);
@@ -185,10 +357,19 @@ gallery.addEventListener("scroll", () => {
     if (scrollFrame) scrollTarget += wrapped - current;
     gallery.scrollLeft = wrapped;
   }
-  const start = galleryStart();
-  const index = groups.findLastIndex(group => group.getBoundingClientRect().left <= start + 2);
-  selectCategory(Math.max(0, index));
+  // Keep the clicked category selected while passing intervening groups.
+  if (categoryTarget !== null) {
+    if (Math.abs(groupPosition(groups[categoryTarget]) - gallery.scrollLeft) > 1) return;
+    categoryTarget = null;
+  }
+  syncCategory();
 });
+
+gallery.addEventListener("scrollend", () => {
+  categoryTarget = null;
+  syncCategory();
+});
+gallery.addEventListener("keydown", () => { categoryTarget = null; });
 
 let scrollFrame = 0;
 let scrollTarget = 0;
@@ -206,7 +387,19 @@ function fillLoop() {
 
 fillLoop();
 gallery.scrollLeft = groupPosition(groups[0]);
-new ResizeObserver(fillLoop).observe(gallery);
+let previousLength = loopLength();
+new ResizeObserver(() => {
+  fillLoop();
+  const length = loopLength();
+  if (length > 0 && length !== previousLength) {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    gallery.scrollLeft = previousLength
+      ? gallery.scrollLeft * length / previousLength
+      : groupPosition(groups[0]);
+    previousLength = length;
+  }
+}).observe(gallery);
 
 function animateScroll(time) {
   const current = gallery.scrollLeft;
@@ -225,6 +418,7 @@ function animateScroll(time) {
 }
 
 function scrollProjects(delta) {
+  categoryTarget = null;
   const current = gallery.scrollLeft;
   if ((!scrollFrame && Math.abs(scrollTarget - current) > 1) ||
       (scrollFrame && Math.sign(delta) !== Math.sign(scrollTarget - current))) {
@@ -245,8 +439,10 @@ function scrollProjects(delta) {
 }
 
 document.addEventListener("wheel", event => {
-  if (event.ctrlKey || event.defaultPrevented) return;
+  if (mailDialog.open || event.ctrlKey || event.defaultPrevented) return;
+  if (drag) return event.preventDefault();
   const horizontal = Math.abs(event.deltaX) >= Math.abs(event.deltaY);
+  if (!horizontal && document.documentElement.scrollHeight > innerHeight) return;
   const delta = horizontal ? event.deltaX : event.deltaY;
   if (!delta) return;
   const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? gallery.clientWidth : 1;
@@ -257,6 +453,10 @@ document.addEventListener("wheel", event => {
 let swipe;
 
 document.addEventListener("touchstart", event => {
+  if (mailDialog.open || handle.contains(event.target)) {
+    swipe = null;
+    return;
+  }
   const [touch] = event.touches;
   swipe = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY, axis: null } : null;
 }, { passive: true });
@@ -279,37 +479,104 @@ document.addEventListener("touchmove", event => {
 const contact = document.querySelector(".contact");
 const toggle = document.querySelector(".contact-toggle");
 const panel = document.querySelector(".contact-panel");
+const contactLink = panel.querySelector(".contact-link");
+let drops = [];
 let contactReset;
+
+function clearDrop() {
+  for (const animation of drops) animation.cancel();
+  drops = [];
+  contactLink.classList.remove("falling");
+}
+
+function dropLogo() {
+  if (reducedMotion.matches) return;
+  clearDrop();
+  contactLink.classList.add("falling");
+
+  // Quadratic acceleration in flight, then shorter arcs as each impact loses energy.
+  const down = "cubic-bezier(.333,0,.667,.333)";
+  const up = "cubic-bezier(.333,.667,.667,1)";
+  function fall(selector, orientation, frames) {
+    const duration = frames.at(-1)[0];
+    return contactLink.querySelector(selector).animate(
+      frames.map(([time, x, y, angle, easing = "linear"]) => ({
+        offset: time / duration, easing,
+        transform: `translate(${x}px, ${y}px) rotate(${angle}deg) ${orientation}`
+      })),
+      { duration, fill: "forwards" }
+    );
+  }
+  drops = [
+    fall(".arrow-active", "", [
+      [0, 0, 0, 90, down], [160, 2, 20, 102, up],
+      [215, 4, 15, 128, down], [300, 7, 28, 174, up],
+      [340, 8, 25, 190, down], [395, 9, 30, 180]
+    ]),
+    fall(".portrait-pressed", "scaleY(-1)", [
+      [0, 0, 0, 0, down], [275, -2, 63, -13, up],
+      [365, -4, 52, -38, down], [465, -6, 60, -72, up],
+      [515, -7, 57, -96, down], [580, -7, 63, -90]
+    ])
+  ];
+  drops[1].onfinish = event => {
+    if (event.target !== drops[1]) return;
+    setContactState("default");
+    mailDialog.showModal();
+    const tab = window.open("about:blank", "_blank");
+    if (tab) {
+      tab.opener = null;
+      tab.location.replace(contactLink.href);
+    }
+  };
+}
+
+contactLink.addEventListener("click", event => {
+  if (reducedMotion.matches || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+    setContactState("default");
+    mailDialog.showModal();
+    return;
+  }
+  event.preventDefault();
+  if (!drops.length) dropLogo();
+});
+document.addEventListener("visibilitychange", () => {
+  for (const animation of drops) {
+    if (animation.playState === "finished") continue;
+    if (document.hidden) animation.pause();
+    else animation.play();
+  }
+});
+reducedMotion.addEventListener("change", clearDrop);
 
 function setContactState(state) {
   clearTimeout(contactReset);
   const open = state !== "default";
+  if (!open) clearDrop();
   contact.dataset.state = state;
   toggle.setAttribute("aria-expanded", String(open));
   panel.inert = !open;
 }
 
 contact.addEventListener("pointerenter", event => {
-  if (event.pointerType === "mouse" && contact.dataset.state === "default") setContactState("hovered");
+  if (event.pointerType !== "touch") setContactState("hovered");
 });
 
 contact.addEventListener("pointerleave", event => {
-  if (event.pointerType === "mouse" && contact.dataset.state === "hovered" &&
-      !panel.contains(document.activeElement)) setContactState("default");
+  if (event.pointerType === "touch" || contact.dataset.state !== "hovered") return;
+  // Allow diagonal movement from the mark to the narrower email panel.
+  contactReset = setTimeout(() => {
+    if (!drops.length && !contactLink.matches(":focus-visible")) setContactState("default");
+  }, 180);
 });
 
-contact.addEventListener("click", event => {
-  const mouse = event.pointerType === "mouse";
-  if (toggle.contains(event.target) && !mouse && contact.dataset.state !== "default") {
-    setContactState("default");
-    return;
-  }
+toggle.addEventListener("click", event => {
+  const close = event.pointerType !== "mouse" && contact.dataset.state === "hovered";
+  setContactState(close ? "default" : "hovered");
+});
 
-  setContactState("clicked");
-  contactReset = setTimeout(() => {
-    const keepOpen = !mouse || contact.matches(":hover") || panel.contains(document.activeElement);
-    setContactState(keepOpen ? "hovered" : "default");
-  }, 450);
+contact.addEventListener("focusout", event => {
+  if (!contact.contains(event.relatedTarget) && !contact.matches(":hover")) setContactState("default");
 });
 
 document.addEventListener("pointerdown", event => {
